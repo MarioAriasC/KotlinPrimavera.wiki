@@ -63,7 +63,7 @@ All the Extension Functions that could had a conflict name had a ```kp``` prefix
 KotlinPrimavera add more ways to constructs [```SqlParameterSource```](http://docs.spring.io/spring/docs/3.2.x/javadoc-api/org/springframework/jdbc/core/namedparam/SqlParameterSource.html)
 
 ```kotlin
-import org.kotlinprimavera.jdbc.core.namedparam
+import org.kotlinprimavera.jdbc.core.namedparam.*
 
 //From a bean
 val sps: BeanPropertySqlParameterSource = myBean.toSqlParameterSource()
