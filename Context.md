@@ -1,4 +1,4 @@
-#### Description
+## Description
 
 This module add array-like support for [```Model```](http://docs.spring.io/spring/docs/3.2.x/javadoc-api/org/springframework/ui/Model.html) and [```ModelMap```](http://docs.spring.io/spring/docs/3.2.x/javadoc-api/org/springframework/ui/ModelMap.html)
 
@@ -23,7 +23,7 @@ public fun listClients(model: Model): String{
 ```
 
 
-#### Maven 
+## Maven 
 
 To use this module in your project 
 
