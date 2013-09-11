@@ -10,7 +10,8 @@ public ModelAndView showVisits(@PathVariable int petId) {
   ModelAndView mav = new ModelAndView("visitList");
   mav.addObject("visits", this.clinicService.findPetById(petId).getVisits());
   return mav;
-}```
+}
+```
 
 In this way:
 
