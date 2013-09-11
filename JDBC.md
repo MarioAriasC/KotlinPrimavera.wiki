@@ -46,7 +46,7 @@ return pet;
 
 ### JdbcOperations/JdbcTemplate 
 
-Due to the great support for SAM in Kotlin [```JdbcOperations```](http://docs.spring.io/spring/docs/3.2.x/javadoc-api/org/springframework/jdbc/core/JdbcOperations.html) don't need a lot of Extension Functions. I just add three to lead with vararg arguments
+Due to the great support for SAM in Kotlin [```JdbcOperations```](http://docs.spring.io/spring/docs/3.2.x/javadoc-api/org/springframework/jdbc/core/JdbcOperations.html) don't need a lot of Extension Functions. I just add three to deal with vararg arguments
 
 ```kotlin
 jdbcTemplate.kpQuery("SELECT specialty_id FROM vet_specialties WHERE vet_id=?", vet.id!!) { rs, row ->
@@ -63,7 +63,7 @@ All the Extension Functions that could had a conflict name had a ```kp``` prefix
 KotlinPrimavera add more ways to constructs [```SqlParameterSource```](http://docs.spring.io/spring/docs/3.2.x/javadoc-api/org/springframework/jdbc/core/namedparam/SqlParameterSource.html)
 
 ```kotlin
-package org.kotlinprimavera.jdbc.core.namedparam
+import org.kotlinprimavera.jdbc.core.namedparam
 
 //From a bean
 val sps: BeanPropertySqlParameterSource = myBean.toSqlParameterSource()
@@ -83,6 +83,26 @@ fun createVisitParameterSource(visit: Visit): MapSqlParameterSource {
   return source
 }
 ```
+
+### EmptyResultDataAccessException
+
+if you don't want to deal with [```EmptyResultDataAccessException```](http://docs.spring.io/spring/docs/3.2.x/javadoc-api/org/springframework/dao/EmptyResultDataAccessException.html) you could use two functions
+
+If you prefer dealing with nulls
+
+```kotlin
+val pet: Pet? = emptyResultToNull{
+  myRepository.findById(i)
+}
+```
+Or with funKTionale's [```Option```](https://github.com/MarioAriasC/funKTionale/wiki/Option) 
+
+```kotlin
+val pet: Option<Pet> = emptyResultToOption{
+  myRepository.findById(i)
+}
+
+``` 
 
 ## Maven 
 
