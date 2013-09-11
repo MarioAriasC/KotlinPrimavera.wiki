@@ -22,3 +22,4 @@ You must configure your ```pom.xml``` file using this repository
 
 * [Context](https://github.com/MarioAriasC/KotlinPrimavera/wiki/Context)
 * [Core](https://github.com/MarioAriasC/KotlinPrimavera/wiki/Core)
+* [JDBC](https://github.com/MarioAriasC/KotlinPrimavera/wiki/JDBC)
