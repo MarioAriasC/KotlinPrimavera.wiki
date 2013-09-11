@@ -21,3 +21,4 @@ You must configure your ```pom.xml``` file using this repository
 ## Modules
 
 * [Context](https://github.com/MarioAriasC/KotlinPrimavera/wiki/Context)
+* [Core](https://github.com/MarioAriasC/KotlinPrimavera/wiki/Core)
