@@ -15,7 +15,7 @@ public String listClients(Model model){
 In this way:
 
 ```kotlin
-import org.kotlinprimavera.ui
+import org.kotlinprimavera.ui.*
 
 [RequestMapping(array("/clients"))]
 public fun listClients(model: Model): String{
