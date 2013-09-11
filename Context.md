@@ -1,6 +1,6 @@
 ## Description
 
-This module add array-like support for [```Model```](http://docs.spring.io/spring/docs/3.2.x/javadoc-api/org/springframework/ui/Model.html) and [```ModelMap```](http://docs.spring.io/spring/docs/3.2.x/javadoc-api/org/springframework/ui/ModelMap.html)
+This module add map-like support for [```Model```](http://docs.spring.io/spring/docs/3.2.x/javadoc-api/org/springframework/ui/Model.html) and [```ModelMap```](http://docs.spring.io/spring/docs/3.2.x/javadoc-api/org/springframework/ui/ModelMap.html)
 
 So you could write this code:
 
@@ -15,6 +15,8 @@ public String listClients(Model model){
 In this way:
 
 ```kotlin
+import org.kotlinprimavera.ui
+
 [RequestMapping(array("/clients"))]
 public fun listClients(model: Model): String{
 	model["clients"] = clientService.findAllClients()
