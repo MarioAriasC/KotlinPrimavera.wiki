@@ -22,7 +22,7 @@ public String toString() {
 In this way:
 
 ```kotlin
-import org.kotlinprimavera.core.style
+import org.kotlinprimavera.core.style.*
 
 public fun toString(): String {
         return ToStringCreator(this) {
