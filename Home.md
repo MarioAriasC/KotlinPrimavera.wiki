@@ -4,7 +4,7 @@ KotlinPrimavera is a set of [Kotlin](http://kotlin.jetbrains.com) libraries to s
 
 In M6 version Kotlin add complete support for SAM (Single Abstract Methods) Constructs. This is a huge help to add support for different frameworks because free the developer to the burden of provide Wrapper/Extension Functions for every class in the project.
 
-In this case KotlinPrimavera add Extension functions just when is totally necessary or/and add value to the API. When the time that I save no writing Extension Functions I create a more fluid (And I hope that easy to use) API
+In this case KotlinPrimavera add Extension functions just when is totally necessary or/and add value to the API. When the time that I save no writing Extension Functions I create a more natural (And I hope that easy to use) API
 
 ## Maven
 
