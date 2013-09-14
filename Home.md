@@ -12,7 +12,7 @@ You must configure your ```pom.xml``` file using this repository
 
 ```xml
 <repository>
-    <id>bintray-funktionale</id>
+    <id>bintray-kotlinprimavera</id>
     <name>Bintray</name>
     <url>http://dl.bintray.com/content/marioariasc/KotlinPrimavera/</url>
 </repository>
