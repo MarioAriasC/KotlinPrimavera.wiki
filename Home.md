@@ -8,7 +8,7 @@ In this case KotlinPrimavera add Extension functions just when is totally necess
 
 ## Maven
 
-You must configure your ```pom.xml``` file using this repository
+You must configure your ```pom.xml``` file using JCenter repository
 
 ```xml
 
