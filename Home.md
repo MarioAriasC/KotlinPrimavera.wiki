@@ -11,10 +11,11 @@ In this case KotlinPrimavera add Extension functions just when is totally necess
 You must configure your ```pom.xml``` file using this repository
 
 ```xml
+
 <repository>
-    <id>bintray-kotlinprimavera</id>
-    <name>Bintray</name>
-    <url>http://dl.bintray.com/content/marioariasc/KotlinPrimavera/</url>
+  <id>central</id>
+  <name>bintray</name>
+  <url>http://jcenter.bintray.com</url>
 </repository>
 ```
 
