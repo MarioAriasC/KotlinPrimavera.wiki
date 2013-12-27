@@ -33,6 +33,6 @@ To use this module in your project
 <dependency>
     <groupId>org.kotlinprimavera</groupId>
     <artifactId>context</artifactId>
-    <version>0.2.2_M6</version>
+    <version>0.2.4_M.6.2</version>
 </dependency>
 ``` 
