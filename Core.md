@@ -7,7 +7,6 @@ So you could write this code:
 ```java
 public String toString() {
         return new ToStringCreator(this)
-
                 .append("id", this.getId())
                 .append("new", this.isNew())
                 .append("lastName", this.getLastName())
@@ -46,6 +45,6 @@ To use this module in your project
 <dependency>
     <groupId>org.kotlinprimavera</groupId>
     <artifactId>core</artifactId>
-    <version>0.2.3_M6.2</version>
+    <version>0.2.4_M7</version>
 </dependency>
 ``` 
