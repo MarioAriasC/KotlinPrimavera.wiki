@@ -10,3 +10,10 @@ transactionTemplate.execute{ status: TransactionStatus -> //The type is Transact
   }
 }
 ```
+```xml
+<dependency>
+    <groupId>org.kotlinprimavera</groupId>
+    <artifactId>tx</artifactId>
+    <version>0.2.4_M7</version>
+</dependency>
+``` 
