@@ -112,6 +112,6 @@ To use this module in your project
 <dependency>
     <groupId>org.kotlinprimavera</groupId>
     <artifactId>jdbc</artifactId>
-    <version>0.2.3_M6.2</version>
+    <version>0.2.4_M7</version>
 </dependency>
 ``` 
