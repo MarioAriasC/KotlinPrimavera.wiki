@@ -1,6 +1,6 @@
 ## Description
 
-KotlinPrimavera's core module add support for array-like access to ```PropertyResolver``` ```getProperty()``` methods
+KotlinPrimavera's core module add support for array-like access to [```PropertyResolver```](http://docs.spring.io/spring/docs/4.0.x/javadoc-api/org/springframework/core/env/PropertyResolver.html) ```getProperty()``` methods
 
 ```kotlin
 package org.kotlinprimavera.jdbc
