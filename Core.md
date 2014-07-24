@@ -17,7 +17,7 @@ import org.kotlinprimavera.core.env.*
 public open class ApplicationConfig {
     [Autowired] public var env: Environment? = null
 
-    [Bean] public fun dataSource(): DataSource {
+    [Bean] public open fun dataSource(): DataSource {
         return with(JDBCDataSource()) {
             setUrl(env!!["db.url"])
             setUser(env!!["db.user"])
