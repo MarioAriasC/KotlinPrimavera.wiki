@@ -1,6 +1,35 @@
 ## Description
 
-This module add support for [```ToStringCreator```](http://docs.spring.io/spring/docs/3.2.x/javadoc-api/org/springframework/core/style/ToStringCreator.html)
+KotlinPrimavera's core module add support for array-like access to ```PropertyResolver``` ```getProperty()``` methods
+
+```kotlin
+package org.kotlinprimavera.jdbc
+
+import org.springframework.context.annotation.Configuration
+import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.core.env.Environment
+import javax.sql.DataSource
+import org.springframework.context.annotation.Bean
+import org.hsqldb.jdbc.JDBCDataSource
+import org.kotlinprimavera.core.env.*
+
+[Configuration]
+public open class ApplicationConfig {
+    [Autowired] public var env: Environment? = null
+
+    [Bean] public fun dataSource(): DataSource {
+        return with(JDBCDataSource()) {
+            setUrl(env!!["db.url"])
+            setUser(env!!["db.user"])
+            setPassword(env!!["db.password"])
+            this
+        }
+    }
+}
+```
+---
+
+This module also add support for [```ToStringCreator```](http://docs.spring.io/spring/docs/3.2.x/javadoc-api/org/springframework/core/style/ToStringCreator.html)
 
 So you could write this code:
 
@@ -45,6 +74,6 @@ To use this module in your project
 <dependency>
     <groupId>org.kotlinprimavera</groupId>
     <artifactId>core</artifactId>
-    <version>0.2.4_M7</version>
+    <version>0.2.5_M8</version>
 </dependency>
 ``` 
