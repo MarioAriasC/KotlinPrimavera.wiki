@@ -35,6 +35,6 @@ To use this module in your project
 <dependency>
     <groupId>org.kotlinprimavera</groupId>
     <artifactId>webmvc</artifactId>
-    <version>0.2.5_M8</version>
+    <version>0.2.6_M9</version>
 </dependency>
 ``` 
