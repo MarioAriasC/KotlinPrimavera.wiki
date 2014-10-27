@@ -46,17 +46,15 @@ return pet;
 
 ### JdbcOperations/JdbcTemplate 
 
-Due to the great support for SAM in Kotlin [```JdbcOperations```](http://docs.spring.io/spring/docs/3.2.x/javadoc-api/org/springframework/jdbc/core/JdbcOperations.html) don't need a lot of Extension Functions. I just add three to deal with vararg arguments
+Due to the great support for SAM in Kotlin [```JdbcOperations```](http://docs.spring.io/spring/docs/3.2.x/javadoc-api/org/springframework/jdbc/core/JdbcOperations.html) don't need a lot of Extension Functions. I just add few to deal with vararg arguments
 
 ```kotlin
-jdbcTemplate.kpQuery("SELECT specialty_id FROM vet_specialties WHERE vet_id=?", vet.id!!) { rs, row ->
+jdbcTemplate.query("SELECT specialty_id FROM vet_specialties WHERE vet_id=?", vet.id!!) { rs, row ->
   rs.build {
     int[1]!!
   }
 }
 ```
-
-All the Extension Functions that could had a conflict name had a ```kp``` prefix to avoid it
 
 ### SqlParameterSource
 
@@ -112,6 +110,6 @@ To use this module in your project
 <dependency>
     <groupId>org.kotlinprimavera</groupId>
     <artifactId>jdbc</artifactId>
-    <version>0.2.5_M8</version>
+    <version>0.2.6_M9</version>
 </dependency>
 ``` 
