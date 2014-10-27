@@ -26,4 +26,3 @@ You must configure your ```pom.xml``` file using JCenter repository
 * [Core](https://github.com/MarioAriasC/KotlinPrimavera/wiki/Core)
 * [JDBC](https://github.com/MarioAriasC/KotlinPrimavera/wiki/JDBC)
 * [WebMVC](https://github.com/MarioAriasC/KotlinPrimavera/wiki/WebMVC)
-* [Tx](https://github.com/MarioAriasC/KotlinPrimavera/wiki/Tx)
