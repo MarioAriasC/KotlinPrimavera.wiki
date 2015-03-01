@@ -1,5 +1,6 @@
 ## Description
 
+### PropertyResolver
 KotlinPrimavera's core module add support for map-like access to [```PropertyResolver```](http://docs.spring.io/spring/docs/4.0.x/javadoc-api/org/springframework/core/env/PropertyResolver.html) ```getProperty()``` methods
 
 ```kotlin
@@ -27,7 +28,7 @@ public open class ApplicationConfig {
     }
 }
 ```
----
+### ToStringCreator
 
 This module also add support for [```ToStringCreator```](http://docs.spring.io/spring/docs/3.2.x/javadoc-api/org/springframework/core/style/ToStringCreator.html)
 
@@ -64,6 +65,80 @@ public fun toString(): String {
         }.toString()!!
     }
 ```
+### StopWatch
+
+We also include a DSLsy way to use [```StopWatch```](http://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/util/StopWatch.html)
+
+```kotlin
+import org.springframework.test.context.ContextConfiguration
+import org.testng.annotations.Test
+import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.jdbc.core.JdbcTemplate
+import org.kotlinprimavera.util.*
+import org.kotlinprimavera.jdbc.TestBean
+import org.testng.Assert
+import org.springframework.jdbc.core.RowMapper
+import java.sql.ResultSet
+
+
+[ContextConfiguration]
+public class PerformanceTest : JdbcTestBase() {
+
+    [Autowired] var template: JdbcTemplate? = null
+
+    [Test]
+    fun performance() {
+        //Creates an stopwatch
+        val watch = stopWatch() {
+
+            for (i in 1..10) {
+                //Now everything inside the task body will be measured
+                task("With DSL as parameter: $i run") {
+                    val result = template!!.query(select, mapperFunction)
+                    Assert.assertEquals(result.size(), 1000)
+                }
+
+                task("With DSL in line: $i run ") {
+                    val result = template!!.query(select) { rs, i ->
+                        rs.extract {
+                            TestBean(int["id"]!!,
+                                    string["description"]!!,
+                                    date["create_date"]!!)
+                        }
+                    }
+                    Assert.assertEquals(result.size(), 1000)
+                }
+
+                task("Without DSL: $i run") {
+                    val result = template!!.query(select) { rs, i ->
+                        TestBean(rs.getInt("id"),
+                                rs.getString("description")!!,
+                                rs.getDate("create_date")!!)
+
+                    }
+                    Assert.assertEquals(result.size(), 1000)
+                }
+
+                task("Without SAM: $i run") {
+                    val result = template!!.query(select, object : RowMapper<TestBean> {
+                        override fun mapRow(rs: ResultSet, rowNum: Int): TestBean {
+                            return TestBean(rs.getInt("id"),
+                                    rs.getString("description")!!,
+                                    rs.getDate("create_date")!!)
+                        }
+                    })
+                    Assert.assertEquals(result.size(), 1000)
+                }
+            }
+
+
+        }
+        println("watch.prettyPrint() = ${watch.prettyPrint()}")
+    }
+
+
+}
+```
 
 
 ## Maven 
@@ -74,6 +149,6 @@ To use this module in your project
 <dependency>
     <groupId>org.kotlinprimavera</groupId>
     <artifactId>core</artifactId>
-    <version>0.2.6_M9</version>
+    <version>0.3_M10</version>
 </dependency>
 ``` 
