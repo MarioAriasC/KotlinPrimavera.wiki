@@ -21,7 +21,7 @@ prepareStatement.arguments{
 [```ResultSet```](http://docs.oracle.com/javase/6/docs/api/java/sql/ResultSet.html) get support to build object easily 
 
 ```kotlin
-return rs.build {
+return rs.extract {
   val pet = JdbcPet()
   pet.id = int["id"]
   pet.name = string["name"]
@@ -110,6 +110,6 @@ To use this module in your project
 <dependency>
     <groupId>org.kotlinprimavera</groupId>
     <artifactId>jdbc</artifactId>
-    <version>0.2.6_M9</version>
+    <version>0.3_M10</version>
 </dependency>
 ``` 
