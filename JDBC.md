@@ -110,6 +110,6 @@ To use this module in your project
 <dependency>
     <groupId>org.kotlinprimavera</groupId>
     <artifactId>jdbc</artifactId>
-    <version>0.3_M10</version>
+    <version>0.3_M11</version>
 </dependency>
 ``` 
