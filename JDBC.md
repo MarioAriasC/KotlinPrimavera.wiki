@@ -50,7 +50,7 @@ Due to the great support for SAM in Kotlin [```JdbcOperations```](http://docs.sp
 
 ```kotlin
 jdbcTemplate.query("SELECT specialty_id FROM vet_specialties WHERE vet_id=?", vet.id!!) { rs, row ->
-  rs.build {
+  rs.extract {
     int[1]!!
   }
 }
