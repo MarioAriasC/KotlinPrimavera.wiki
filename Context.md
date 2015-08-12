@@ -17,7 +17,7 @@ In this way:
 ```kotlin
 import org.kotlinprimavera.ui.*
 
-[RequestMapping(array("/clients"))]
+@RequestMapping(array("/clients"))
 public fun listClients(model: Model): String{
 	model["clients"] = clientService.findAllClients()
 	return "clients"
@@ -33,6 +33,6 @@ To use this module in your project
 <dependency>
     <groupId>org.kotlinprimavera</groupId>
     <artifactId>context</artifactId>
-    <version>0.3_M11</version>
+    <version>0.4_M12</version>
 </dependency>
 ``` 
