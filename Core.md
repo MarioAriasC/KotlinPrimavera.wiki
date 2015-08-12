@@ -14,11 +14,11 @@ import org.springframework.context.annotation.Bean
 import org.hsqldb.jdbc.JDBCDataSource
 import org.kotlinprimavera.core.env.*
 
-[Configuration]
+@Configuration
 public open class ApplicationConfig {
-    [Autowired] public var env: Environment? = null
+   @Autowired public var env: Environment? = null
 
-    [Bean] public open fun dataSource(): DataSource {
+    @Bean public open fun dataSource(): DataSource {
         return with(JDBCDataSource()) {
             setUrl(env!!["db.url"])
             setUser(env!!["db.user"])
@@ -70,6 +70,9 @@ public fun toString(): String {
 We also include a DSLsy way to use [```StopWatch```](http://docs.spring.io/spring/docs/current/javadoc-api/org/springframework/util/StopWatch.html)
 
 ```kotlin
+package org.kotlinprimavera.jdbc.core
+
+import org.kotlinprimavera.beans.uninitialized
 import org.springframework.test.context.ContextConfiguration
 import org.testng.annotations.Test
 import org.springframework.beans.factory.annotation.Autowired
@@ -81,25 +84,25 @@ import org.springframework.jdbc.core.RowMapper
 import java.sql.ResultSet
 
 
-[ContextConfiguration]
+@ContextConfiguration
 public class PerformanceTest : JdbcTestBase() {
 
-    [Autowired] var template: JdbcTemplate? = null
+    @Autowired var template: JdbcTemplate = uninitialized()
 
-    [Test]
+
+
+    @Test
     fun performance() {
-        //Creates an stopwatch
         val watch = stopWatch() {
 
             for (i in 1..10) {
-                //Now everything inside the task body will be measured
                 task("With DSL as parameter: $i run") {
-                    val result = template!!.query(select, mapperFunction)
+                    val result = template.query(select, mapperFunction)
                     Assert.assertEquals(result.size(), 1000)
                 }
 
                 task("With DSL in line: $i run ") {
-                    val result = template!!.query(select) { rs, i ->
+                    val result = template.query(select) { rs, i ->
                         rs.extract {
                             TestBean(int["id"]!!,
                                     string["description"]!!,
@@ -110,7 +113,7 @@ public class PerformanceTest : JdbcTestBase() {
                 }
 
                 task("Without DSL: $i run") {
-                    val result = template!!.query(select) { rs, i ->
+                    val result = template.query(select) { rs, i ->
                         TestBean(rs.getInt("id"),
                                 rs.getString("description")!!,
                                 rs.getDate("create_date")!!)
@@ -120,7 +123,7 @@ public class PerformanceTest : JdbcTestBase() {
                 }
 
                 task("Without SAM: $i run") {
-                    val result = template!!.query(select, object : RowMapper<TestBean> {
+                    val result = template.query(select, object : RowMapper<TestBean> {
                         override fun mapRow(rs: ResultSet, rowNum: Int): TestBean {
                             return TestBean(rs.getInt("id"),
                                     rs.getString("description")!!,
@@ -196,6 +199,6 @@ To use this module in your project
 <dependency>
     <groupId>org.kotlinprimavera</groupId>
     <artifactId>core</artifactId>
-    <version>0.3_M11</version>
+    <version>0.4_M12</version>
 </dependency>
 ``` 
