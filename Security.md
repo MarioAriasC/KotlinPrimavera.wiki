@@ -47,3 +47,15 @@ override fun configure(http: HttpSecurity) {
     }
 }
 ```
+
+## Maven 
+
+To use this module in your project 
+
+```xml
+<dependency>
+    <groupId>org.kotlinprimavera</groupId>
+    <artifactId>security</artifactId>
+    <version>0.5</version>
+</dependency>
+``` 
