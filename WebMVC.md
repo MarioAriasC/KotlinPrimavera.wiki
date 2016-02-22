@@ -19,7 +19,7 @@ In this way:
 import org.kotlinprimavera.web.servlet.*
 
 @RequestMapping(value = arrayOf("/owners/*/pets/{petId}/visits"), method = arrayOf(RequestMethod.GET))
-public fun showVisits([PathVariable] petId: Int): ModelAndView {
+public fun showVisits(@PathVariable petId: Int): ModelAndView {
   val mav = ModelAndView("visitList")
   mav["visits"] = clinicService.findPetById(petId).getVisits()
   return mav
