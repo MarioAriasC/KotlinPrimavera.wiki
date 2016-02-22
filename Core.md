@@ -16,13 +16,13 @@ import org.kotlinprimavera.core.env.*
 
 @Configuration
 public open class ApplicationConfig {
-   @Autowired public var env: Environment? = null
+   @Autowired lateinit var env: Environment
 
     @Bean public open fun dataSource(): DataSource {
         return with(JDBCDataSource()) {
-            setUrl(env!!["db.url"])
-            setUser(env!!["db.user"])
-            setPassword(env!!["db.password"])
+            setUrl(env["db.url"])
+            setUser(env["db.user"])
+            setPassword(env["db.password"])
             this
         }
     }
@@ -53,7 +53,7 @@ In this way:
 ```kotlin
 import org.kotlinprimavera.core.style.*
 
-public fun toString(): String {
+fun toString(): String {
         return ToStringCreator(this) {
             append["id"] = id
             append["new"] = isNew()
@@ -85,7 +85,7 @@ import java.sql.ResultSet
 
 
 @ContextConfiguration
-public class PerformanceTest : JdbcTestBase() {
+class PerformanceTest : JdbcTestBase() {
 
     @Autowired var template: JdbcTemplate = uninitialized()
 
