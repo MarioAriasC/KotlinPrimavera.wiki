@@ -1,4 +1,4 @@
-KotlinPrimavera is a set of [Kotlin](http://kotlin.jetbrains.com) libraries to support [Spring](http://springsource.org) portfolio projects
+KotlinPrimavera is a set of [Kotlin](http://kotlinlang.org) libraries to support [Spring](http://spring.io) portfolio projects
 
 ##Philosophy
 
