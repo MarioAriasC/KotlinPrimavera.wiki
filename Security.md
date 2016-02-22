@@ -24,3 +24,24 @@ protected void configure(HttpSecurity http) throws Exception {
        .logoutSuccessUrl("/index.html");
 }
 ```
+
+You could write it in a more natural way
+
+```kotlin
+override fun configure(http: HttpSecurity) {
+        http.formLogin {
+            loginPage("/login")
+            .permitAll()
+        }.exceptionHandling {
+            accessDeniedPage("/denied")
+        }.authorizeRequests {
+            antMatchers("/accounts/resources/**").permitAll()
+            .antMatchers("/accounts/edit*").hasRole("EDITOR")
+            .antMatchers("/accounts/account*").hasAnyRole("VIEWER", "EDITOR")
+            .antMatchers("/accounts/**").authenticated()
+        }.logout {
+            permitAll()
+            .logoutSuccessUrl("/index.html")
+        }
+    }
+```
