@@ -18,7 +18,7 @@ In this way:
 ```kotlin
 import org.kotlinprimavera.web.servlet.*
 
-[RequestMapping(value = array("/owners/*/pets/{petId}/visits"), method = array(RequestMethod.GET))]
+@RequestMapping(value = arrayOf("/owners/*/pets/{petId}/visits"), method = arrayOf(RequestMethod.GET))
 public fun showVisits([PathVariable] petId: Int): ModelAndView {
   val mav = ModelAndView("visitList")
   mav["visits"] = clinicService.findPetById(petId).getVisits()
@@ -35,6 +35,6 @@ To use this module in your project
 <dependency>
     <groupId>org.kotlinprimavera</groupId>
     <artifactId>webmvc</artifactId>
-    <version>0.3_M11</version>
+    <version>0.5</version>
 </dependency>
 ``` 
