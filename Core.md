@@ -28,6 +28,19 @@ public open class ApplicationConfig {
     }
 }
 ```
+### System.getProperty/Syste.setProperty
+
+Map access like to ```System.getProperty```/```System.setProperty```
+
+```kotlin
+class SysPropertyTest {
+    @Test fun setAndGetProperty() {
+        sysProperty["org.kotlinprimavera.test"] = "kotlin"
+        Assert.assertEquals(sysProperty["org.kotlinprimavera.test"] , "kotlin")
+    }
+}
+```
+
 ### ToStringCreator
 
 This module also add support for [```ToStringCreator```](http://docs.spring.io/spring/docs/3.2.x/javadoc-api/org/springframework/core/style/ToStringCreator.html)
