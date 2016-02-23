@@ -28,7 +28,7 @@ public open class ApplicationConfig {
     }
 }
 ```
-### System.getProperty/Syste.setProperty
+### System.getProperty/System.setProperty
 
 Map access like to ```System.getProperty```/```System.setProperty```
 
